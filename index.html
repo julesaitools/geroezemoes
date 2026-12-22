@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="nl" data-sfeer="ontspannen">
+<head>
+<meta charset="utf-8">
+<title>Geroezemoes</title>
+<meta name="claude:search" content="Geluidenmixer voor achtergrondgeluid, in het Nederlands. Je mengt zestien geluiden, zoals regen, zee, haardvuur en cafégeroezemoes, elk met een eigen volumeschuif. Er zijn presets voor focus, productiviteit, ontspanning en slapen, een verrassingsknop, een slaaptimer en eigen mixen. Een getekend kustlandschap verandert mee met de mix. Ook wel: ambient noise mixer, witte ruis, slaapgeluiden.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a1736">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a1736'/%3E%3Cpath d='M9 7v18M16 7v18M23 7v18' stroke='%23ffb199' stroke-width='2.5' stroke-linecap='round'/%3E%3Cg fill='%23ffeee6'%3E%3Ccircle cx='9' cy='19' r='4'/%3E%3Ccircle cx='16' cy='12' r='4'/%3E%3Ccircle cx='23' cy='17' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Grandstander:wght@700&display=swap">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+
+<header>
+  <!-- Elke groep met data-s hoort bij een geluid en verschijnt met zijn volume. -->
+  <svg id="tafereel" viewBox="0 0 1200 474" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="lucht" x2="0" y2="1"><stop class="lucht1"/><stop class="lucht2" offset="1"/></linearGradient>
+      <linearGradient id="water" x2="0" y2="1"><stop class="water1"/><stop class="water2" offset="1"/></linearGradient>
+      <radialGradient id="gloed"><stop stop-color="#ffb347" stop-opacity=".95"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/></radialGradient>
+      <clipPath id="raam"><path d="M812 300h176v92H812z"/></clipPath>
+    </defs>
+
+    <rect width="1200" height="520" fill="url(#lucht)"/>
+    <g class="sterren" fill="#fff"><circle cx="330" cy="150" r="2"/><circle cx="420" cy="60" r="1.6"/><circle cx="505" cy="120" r="2.2"/><circle cx="575" cy="40" r="1.5"/><circle cx="690" cy="95" r="2"/><circle cx="760" cy="35" r="1.6"/><circle cx="850" cy="110" r="1.8"/><circle cx="930" cy="50" r="2.2"/><circle cx="1050" cy="80" r="1.6"/><circle cx="1130" cy="150" r="2"/><circle cx="250" cy="90" r="1.6"/><circle cx="640" cy="170" r="1.5"/></g>
+    <g class="hemellicht"><circle cx="560" cy="0" r="46"/><circle class="hap" cx="582" cy="-12" r="40"/></g>
+
+    <g data-s="wind" class="lijn drijf" transform="translate(0 50)"><path d="M600 92h190c34 0 34-40 4-40-18 0-24 16-14 24"/><path d="M660 118h250c30 0 32 34 4 34-14 0-20-10-14-18"/><path d="M380 140h180"/></g>
+    <g data-s="onweer" transform="translate(-60 44)"><path class="wolk" d="M690 150c-46 0-50-56-8-60 2-44 66-54 84-20 34-22 78 2 72 36 40 2 38 44 4 44z"/><path class="wolkrand" d="M690 150c-46 0-50-56-8-60 2-44 66-54 84-20-40-8-62 18-58 40-26 0-34 22-18 40z"/><path class="flits" d="m772 150-26 52h22l-14 48 48-64h-24l18-36z"/></g>
+    <g data-s="vogels" class="vogels" transform="translate(0 44)"><path d="M430 128q14-16 24 0 12-16 26 0-14-6-26 6-10-12-24-6z"/><path d="M500 92q11-13 19 0 10-13 21 0-11-5-21 5-8-10-19-5z"/><path d="M548 142q10-12 17 0 9-12 19 0-10-4-19 4-7-8-17-4z"/></g>
+
+    <path class="verte" d="M560 262c90-60 160-70 250-34 90-50 220-70 390-30v160H560z"/>
+    <g data-s="roze" class="mist roze"><path d="M0 214q200-22 420 0t420-6 360 2v26q-180 16-360 0t-420 4-420-2z"/></g>
+    <g data-s="bruin" class="mist bruin"><path d="M0 240q180-18 380 0t420 0 400-4v30q-200 16-400 0t-420 2-380 0z"/></g>
+
+    <path fill="url(#water)" d="M0 262h1200v200H0z"/>
+    <g class="viaduct"><path d="M520 236h680v14H520z"/><path d="M536 250h20v70h-20zM616 250h20v70h-20zM696 250h20v70h-20zM776 250h20v70h-20zM1096 250h20v70h-20zM1176 250h20v70h-20z"/><path d="M556 268q0-18 30-18t30 18v-18h-60zM636 268q0-18 30-18t30 18v-18h-60zM716 268q0-18 30-18t30 18v-18h-60zM1116 268q0-18 30-18t30 18v-18h-60z"/></g>
+    <g data-s="trein"><g class="trein"><path class="romp" d="M556 204q4-10 18-10h66v42h-92zM646 194h84v42h-84zM736 194h84v42h-84z"/><path class="ruit" d="M572 202h16v14h-20zM596 202h14v14h-14zM618 202h14v14h-14zM654 202h14v14h-14zM676 202h14v14h-14zM698 202h14v14h-14zM744 202h14v14h-14zM766 202h14v14h-14z"/></g></g>
+    <path class="glans" d="M508 270h104l-16 5h-70zM520 284h86l-20 5h-50zM530 300h60l-12 5h-34z"/>
+    <g data-s="zee" class="golven"><path d="M40 296q22-14 44 0 22-14 44 0M250 286q18-11 36 0 18-11 36 0M400 304q22-14 44 0 22-14 44 0"/><path d="M0 334q30-20 60 0t60 0 60 0M270 330q28-18 56 0 28-18 56 0 28-18 56 0"/><path d="M-20 378q40-28 80 0t80 0 80 0 80 0 80 0"/></g>
+
+    <path class="grond2" d="M420 420c90-90 190-116 330-112s260 16 450 6v206H380z"/>
+    <g data-s="beek"><path class="beek" d="M1200 372c-110-6-130 34-250 40s-190-14-280 10-150 40-300 32l-30 40c150 10 250-10 350-32s200 0 300-10 150-28 210-26z"/><path class="lijn" d="M1080 394q-40 8-70 20M860 426q-60-6-110 4M620 448q-50 14-110 16"/></g>
+
+    <g class="huis">
+      <g data-s="vuur" class="rook"><circle cx="944" cy="176" r="10"/><circle cx="956" cy="152" r="14"/><circle cx="976" cy="122" r="19"/></g>
+      <path class="schoorsteen" d="M930 190h28v50h-28z"/>
+      <path class="muur" d="M780 262h240v146H780z"/><path class="muurschaduw" d="M1020 262h50v146h-50z"/>
+      <path class="dak" d="M764 266l42-56h188l44 56z"/><path class="dakschaduw" d="M994 210h32l58 56h-46z"/>
+      <path class="ruit" d="M812 300h176v92H812z"/>
+      <g clip-path="url(#raam)">
+        <g data-s="vuur"><circle cx="960" cy="380" r="80" fill="url(#gloed)" class="flakker"/><path class="vlam" d="M944 392c-14-18 6-26 6-46 16 10 14 20 18 26 4-4 4-8 4-12 12 12 12 24 4 32z"/></g>
+        <g data-s="geroezemoes" class="gasten"><path d="M818 392c0-26 8-32 18-34a13 13 0 1 1 12 0c10 2 18 8 18 34zM872 392c0-22 8-28 16-30a12 12 0 1 1 12 0c10 2 16 8 16 30z"/><path class="ballon" d="M846 306h34q6 0 6 6v10q0 6-6 6h-20l-8 8v-8h-6q-6 0-6-6v-10q0-6 6-6zM902 312h26q6 0 6 6v8q0 6-6 6h-14l-8 8v-8h-4q-6 0-6-6v-8q0-6 6-6z"/></g>
+      </g>
+      <path class="kozijn" d="M808 296h184v100H808zM816 304v84h80v-84zM904 304v84h80v-84z" fill-rule="evenodd"/>
+      <g data-s="kat"><path class="kat" d="M836 210c-4-16 6-28 24-28 6 0 10 1 14 3-2-6-2-14 0-18l7 6h9l7-6c3 8 2 18-3 23 3 8 2 14-1 20zM838 208c-18 2-22-14-14-22l5 3c-5 6-1 12 9 11z"/></g>
+    </g>
+
+    <path class="grond" d="M0 440c140-30 300 12 470 14s360-60 730-32v98H0z"/>
+    <g data-s="ventilator" class="fan"><path d="M1118 368h6v62h-6zM1100 428h42v7h-42z"/><circle cx="1121" cy="346" r="30" class="korf"/><g class="draai"><path d="M1121 346c-4-22 14-28 14-16s-8 12-14 16zM1121 346c21 8 17 26 7 20s-6-14-7-20zM1121 346c-17 14-31 2-21-4s16 0 21 4z"/></g></g>
+    <g data-s="toetsen" class="laptop"><path d="M670 416h120v7H670zM682 423h7v44h-7zM772 423h7v44h-7z"/><path d="M702 378h54l6 38h-54z"/><path class="ruit" d="M707 383h44l4 28h-43z"/></g>
+    <g data-s="schaal" class="schaal"><path d="M560 432h70q-4 32-35 32t-35-32z"/><path class="rand" d="M556 428h78v7h-78z"/><path class="lijn" d="M572 416q23-12 46 0M562 402q33-18 66 0M552 388q43-24 86 0"/></g>
+    <g data-s="krekels"><path class="spriet" d="M330 470q4-50 34-70-16 34-18 70zM352 470q14-36 44-44-24 20-28 44zM316 470q-4-34-22-46 30 10 36 46z"/><g class="krekel"><path d="M392 424c2-14 34-20 52-12 12 0 18 6 16 12-14 10-54 10-68 0z"/><path class="poot" d="m418 420-14-28-16 40M432 428l-6 12M446 428l6 12M456 412q8-18 26-20M458 414q14-10 28-6"/></g><path class="lijn" d="M392 380q8-14 24-14M382 368q12-20 34-20"/></g>
+    <g data-s="regen" class="regen"><g id="regen"></g></g>
+  </svg>
+
+  <div class="kop">
+    <h1>Geroezemoes</h1>
+    <p>Meng je eigen achtergrondgeluid</p>
+  </div>
+</header>
+
+<main>
+  <section class="keuze" aria-label="Presets">
+    <div id="presets"></div>
+    <button id="verras" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4c5 0 5 10 10 10h4M3 17h4c2 0 3-2 4-4M13 10c1-2 2-3 4-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Verras me</button>
+  </section>
+
+  <div id="mixer"></div>
+
+  <section class="eigen" aria-labelledby="eigen-kop">
+    <h2 id="eigen-kop">Mijn mixen</h2>
+    <ul id="eigen"></ul>
+    <p id="eigen-leeg">Bevalt een mix? Geef hem een naam en hij blijft bewaard in deze browser.</p>
+    <form id="bewaar">
+      <label for="mixnaam">Naam van deze mix</label>
+      <input id="mixnaam" maxlength="40" autocomplete="off" required>
+      <button type="submit">Bewaar mix</button>
+    </form>
+    <p id="melding" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <button id="speel" type="button" aria-label="Afspelen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-speel" d="M8 5v14l11-7z"/><path class="i-pauze" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <div class="nu"><strong id="mixtitel" aria-live="polite"></strong><span id="status"></span></div>
+  <button id="terug" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg><span>Vorige mix</span></button>
+  <label class="timer" for="timer"><span>Slaaptimer</span>
+    <select id="timer"><option value="0">Uit</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 uur</option><option value="90">1,5 uur</option><option value="120">2 uur</option></select>
+  </label>
+  <label class="totaal" for="totaal"><span>Totaalvolume</span><input id="totaal" type="range" min="0" max="100" value="80"></label>
+</footer>
+
+<script src="geluiden.js"></script>
+<script src="mixen.js"></script>
+<script src="speler.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

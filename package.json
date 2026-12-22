@@ -1,0 +1,9 @@
+{
+  "name": "geroezemoes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meng je eigen achtergrondgeluid",
+  "scripts": {
+    "test": "node --test"
+  }
+}
