@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Geroezemoes</title>
-<meta name="claude:search" content="Geluidenmixer voor achtergrondgeluid, in het Nederlands. Je mengt zestien geluiden, zoals regen, zee, haardvuur en cafégeroezemoes, elk met een eigen volumeschuif. Er zijn presets voor focus, productiviteit, ontspanning en slapen, een verrassingsknop, een slaaptimer en eigen mixen. Een getekend kustlandschap verandert mee met de mix. Ook wel: ambient noise mixer, witte ruis, slaapgeluiden.">
+<meta name="claude:search" content="Geluidenmixer voor achtergrondgeluid, in het Nederlands. Je mengt zestien geluiden, zoals regen, zee, haardvuur en cafégeroezemoes, elk met een eigen volumeschuif. Er zijn presets voor focus, productiviteit, ontspanning en slapen, een verrassingsknop, een slaaptimer, een levende mix met schommelende volumes en eigen mixen. Een getekend kustlandschap verandert mee met de mix. Ook wel: ambient noise mixer, witte ruis, slaapgeluiden.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4a1736">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a1736'/%3E%3Cpath d='M9 7v18M16 7v18M23 7v18' stroke='%23ffb199' stroke-width='2.5' stroke-linecap='round'/%3E%3Cg fill='%23ffeee6'%3E%3Ccircle cx='9' cy='19' r='4'/%3E%3Ccircle cx='16' cy='12' r='4'/%3E%3Ccircle cx='23' cy='17' r='4'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Grandstander:wght@700&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="iconen/apple.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Geroezemoes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="stijl.css">
 </head>
 <body>
@@ -78,6 +82,11 @@
     <button id="verras" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4c5 0 5 10 10 10h4M3 17h4c2 0 3-2 4-4M13 10c1-2 2-3 4-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Verras me</button>
   </section>
 
+  <label class="levend" for="levend">
+    <input type="checkbox" role="switch" id="levend">
+    <span><strong>Levende mix</strong> Volumes schommelen langzaam rond je schuiven</span>
+  </label>
+
   <div id="mixer"></div>
 
   <section class="eigen" aria-labelledby="eigen-kop">
@@ -90,6 +99,13 @@
       <button type="submit">Bewaar mix</button>
     </form>
     <p id="melding" role="status"></p>
+  </section>
+
+  <section id="installeer" class="eigen" aria-labelledby="installeer-kop" hidden>
+    <h2 id="installeer-kop">Als app op je telefoon</h2>
+    <p>Geroezemoes werkt dan ook zonder internet.</p>
+    <button id="installeer-knop" type="button" hidden>Installeer app</button>
+    <p id="installeer-apple" hidden>Tik in Safari op Deel en kies Zet op beginscherm.</p>
   </section>
 </main>
 

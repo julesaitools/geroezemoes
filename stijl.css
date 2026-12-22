@@ -1,3 +1,7 @@
+/* Figtree en Grandstander, beide onder de SIL Open Font License 1.1. */
+@font-face { font-family: Figtree; font-weight: 300 900; font-display: swap; src: url(lettertypen/figtree.woff2) format("woff2"); }
+@font-face { font-family: Grandstander; font-weight: 100 900; font-display: swap; src: url(lettertypen/grandstander.woff2) format("woff2"); }
+
 /* Eén palet per sfeer; de grond van het tafereel loopt door in de mixer. */
 :root {
   --lucht1: #d9486b; --lucht2: #ffc48f; --water1: #c4617b; --water2: #6d2850;
@@ -39,7 +43,7 @@ main { max-width: 1240px; margin: auto; padding: 0 max(4vw, 16px, env(safe-area-
 /* ---- tafereel ---- */
 header { position: relative; overflow: hidden; height: clamp(250px, 44vh, 480px); }
 #tafereel { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.kop { position: relative; max-width: 1240px; margin: auto; padding: max(24px, env(safe-area-inset-top)) max(4vw, 16px) 0; color: var(--op-lucht); }
+.kop { position: relative; max-width: 1240px; margin: auto; padding: calc(24px + env(safe-area-inset-top, 0px)) max(4vw, 16px) 0; color: var(--op-lucht); }
 .kop h1 { font-size: clamp(34px, 6vw, 52px); }
 .kop p { margin: 4px 0 0; font-weight: 600; }
 #tafereel path, #tafereel circle, #tafereel stop { transition: fill .8s, stop-color .8s; }
@@ -94,13 +98,21 @@ header { position: relative; overflow: hidden; height: clamp(250px, 44vh, 480px)
 @keyframes flits { 0%, 88%, 92% { opacity: .25; } 90%, 94%, 100% { opacity: 1; } }
 
 /* ---- presets ---- */
-.keuze { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding-block: 8px 28px; }
+.keuze { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding-block: 8px 14px; }
 #presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .keuze button { min-height: 56px; border: 0; border-radius: 16px; padding: 8px 14px; background: var(--vlak); font-weight: 600; }
 .keuze button[aria-pressed=true] { background: var(--inkt); color: var(--grond); }
 #verras { background: var(--accent); color: var(--op-accent); display: flex; align-items: center; justify-content: center; gap: 10px; padding-inline: 22px; }
 .keuze button:active, footer button:active { transform: scale(.97); }
 button svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- levende mix ---- */
+.levend { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; margin-bottom: 22px; cursor: pointer; color: var(--zacht); }
+.levend strong { color: var(--inkt); font-weight: 600; margin-right: 6px; }
+.levend input { appearance: none; -webkit-appearance: none; flex: none; width: 52px; height: 30px; margin: 0; border-radius: 15px; background: var(--vlak); cursor: pointer; transition: background-color .2s; }
+.levend input::before { content: ""; display: block; width: 22px; height: 22px; margin: 4px; border-radius: 50%; background: var(--zacht); transition: transform .2s; }
+.levend input:checked { background: var(--accent); }
+.levend input:checked::before { background: var(--op-accent); transform: translateX(22px); }
 
 /* ---- schuiven ---- */
 .groep { padding-bottom: 26px; }
@@ -135,6 +147,10 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 
 #melding { min-height: 44px; }
 .herstel { min-height: 44px; border: 0; background: none; padding: 0 6px; font-weight: 600; color: var(--inkt); text-decoration: underline; text-underline-offset: 4px; }
 
+#installeer { padding-block: 12px 16px; }
+#installeer-knop { min-height: 48px; margin-top: 12px; border: 0; border-radius: 14px; padding: 0 20px; background: var(--accent); color: var(--op-accent); font-weight: 600; }
+[hidden] { display: none !important; }
+
 /* ---- bediening onderin ---- */
 footer { position: sticky; bottom: 0; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto minmax(120px, 190px); align-items: center; gap: 8px 20px; background: var(--vlak); --spoor: var(--grond); padding: 10px max(4vw, 16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(4vw, 16px, env(safe-area-inset-left)); transition: background-color .8s; }
 #speel { width: 60px; height: 60px; border: 0; border-radius: 50%; background: var(--accent); color: var(--op-accent); display: grid; place-items: center; }
@@ -160,6 +176,7 @@ select { min-height: 36px; border: 0; border-radius: 10px; background: var(--gro
 }
 @media (max-width: 560px) {
   header { height: 32vh; min-height: 230px; }
+  [data-sfeer=slapen] .hemellicht { transform: translate(150px, 140px); }
   #presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   footer { column-gap: 14px; }
   #speel { width: 54px; height: 54px; justify-self: start; }

@@ -1,6 +1,6 @@
 /* Verbindt mixer, tafereel, speler en opslag. */
 {
-  const { GELUIDEN, PRESETS, SFEREN, verras, beschrijf, schoon, sleutel } = Mixen;
+  const { GELUIDEN, PRESETS, SFEREN, verras, varieer, beschrijf, schoon, sleutel } = Mixen;
   const $ = (id) => document.getElementById(id);
   const WEER = ['regen', 'wind', 'zee', 'beek', 'bruin', 'roze']; // vervagen mee; voorwerpen zijn er wel of niet
   const wortel = document.documentElement;
@@ -30,6 +30,9 @@
   const totaal = opslag.lees('totaal');
   if (typeof totaal === 'number') $('totaal').value = totaal;
   speler.zetTotaal($('totaal').value / 100);
+
+  $('levend').checked = opslag.lees('levend') === true;
+  speler.zetLevend($('levend').checked);
 
   // ---- opbouw ----
   $('presets').innerHTML = PRESETS.map((p) => `<button type="button" data-preset="${p.id}">${p.naam}</button>`).join('');
@@ -147,7 +150,12 @@
   // ---- bediening ----
   $('presets').onclick = (e) => {
     const p = PRESETS.find((x) => x.id === e.target.closest('button')?.dataset.preset);
-    if (p) zet(uitPreset(p));
+    if (!p) return;
+    // Dezelfde preset nog eens: een nieuwe mix in die categorie. Is er sinds het openen
+    // nog niets afgespeeld, dan start de eerste klik gewoon de mix die er staat.
+    if (p.id !== stand.preset) zet(uitPreset(p));
+    else if (!speler.ctx) speler.speel();
+    else zet({ ...varieer(p, stand.mix), preset: p.id, vast: true });
   };
   $('verras').onclick = () => zet({ ...verras(stand.mix), preset: null, vast: false });
   $('terug').onclick = () => { if (vorige.length) pasToe(vorige.pop()); };
@@ -162,6 +170,10 @@
     toonTotaal();
   };
   $('speel').onclick = () => (speler.speelt ? speler.pauzeer() : speler.speel());
+  $('levend').onchange = (e) => {
+    speler.zetLevend(e.target.checked);
+    opslag.schrijf('levend', e.target.checked);
+  };
   $('timer').onchange = (e) => { speler.zetTimer(Number(e.target.value)); toonStatus(); };
   $('bewaar').onsubmit = (e) => {
     e.preventDefault();
@@ -200,6 +212,26 @@
     }
     if (speler.resterend !== null) toonStatus();
   }, 1000);
+
+  // ---- als app op de telefoon ----
+  const alsApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http') && window.top === window) {
+    navigator.serviceWorker.register('sw.js').catch((fout) => console.warn('Offline gebruik niet beschikbaar', fout));
+    const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    if (!alsApp && isApple) $('installeer-apple').hidden = $('installeer').hidden = false;
+    let vraag;
+    addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      vraag = e;
+      $('installeer-knop').hidden = $('installeer').hidden = false;
+    });
+    $('installeer-knop').onclick = async () => {
+      vraag.prompt();
+      await vraag.userChoice;
+      $('installeer').hidden = true; // een vraag kan maar één keer gesteld worden
+    };
+    addEventListener('appinstalled', () => { $('installeer').hidden = true; });
+  }
 
   pasToe(stand);
   toonEigen();

@@ -2,6 +2,8 @@
 class Speler {
   static UITFADE = 45; // seconden waarin de slaaptimer het geluid laat wegsterven
 
+  static DEINING = [47, 83]; // seconden per golf van de levende mix
+
   constructor({ bijWijziging }) {
     this.bijWijziging = bijWijziging;
     this.mix = {};
@@ -11,6 +13,7 @@ class Speler {
     this.buffers = {}; // id -> Promise<AudioBuffer>
     this.bezig = new Set(); // geluiden die nog berekend worden
     this.mislukt = new Set();
+    this.levend = false;
     this.einde = null; // tijdstip op de audioklok; die staat stil tijdens pauze
   }
 
@@ -26,8 +29,48 @@ class Speler {
     rem.threshold.value = -8;
     rem.ratio.value = 12;
     rem.attack.value = 0.005;
+    this.maakGezel();
     this.volume.connect(this.slaap).connect(rem).connect(this.ctx.destination);
     this.ctx.onstatechange = () => this.bijWijziging();
+  }
+
+  // Telefoons houden een pagina met een spelend media-element eerder wakker achter het
+  // vergrendelscherm en tonen er bediening voor. Dit element zelf bevat alleen stilte.
+  maakGezel() {
+    const n = 8000 * 10, wav = new DataView(new ArrayBuffer(44 + n));
+    const tekst = (p, t) => [...t].forEach((l, i) => wav.setUint8(p + i, l.charCodeAt(0)));
+    tekst(0, 'RIFF'); wav.setUint32(4, 36 + n, true); tekst(8, 'WAVEfmt ');
+    wav.setUint32(16, 16, true); wav.setUint16(20, 1, true); wav.setUint16(22, 1, true);
+    wav.setUint32(24, 8000, true); wav.setUint32(28, 8000, true); wav.setUint16(32, 1, true); wav.setUint16(34, 8, true);
+    tekst(36, 'data'); wav.setUint32(40, n, true);
+    new Uint8Array(wav.buffer, 44).fill(128);
+    this.gezel = new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })));
+    this.gezel.loop = true;
+  }
+
+  /**
+   * Twee trage golven met een eigen tempo en beginpunt per geluid. Ze lopen op de
+   * audioklok, dus ook als de browser timers op de achtergrond afknijpt.
+   */
+  maakDeining(doel) {
+    const diepte = this.ctx.createGain();
+    diepte.gain.value = this.levend ? 1 : 0;
+    diepte.connect(doel);
+    Speler.DEINING.forEach((sec, i) => {
+      const golf = this.ctx.createOscillator(), sterkte = this.ctx.createGain();
+      const fase = Math.random() * Math.PI * 2;
+      golf.setPeriodicWave(this.ctx.createPeriodicWave([0, Math.cos(fase)], [0, Math.sin(fase)], { disableNormalization: true }));
+      golf.frequency.value = 1 / (sec * (0.8 + Math.random() * 0.4));
+      sterkte.gain.value = i ? 0.25 : 0.35;
+      golf.connect(sterkte).connect(diepte);
+      golf.start();
+    });
+    return diepte.gain;
+  }
+
+  zetLevend(aan) {
+    this.levend = aan;
+    for (const { deining } of Object.values(this.stemmen)) this.naar(deining, aan ? 1 : 0, 1);
   }
 
   // Een blob-worker werkt ook vanaf file://; zonder worker rekent de pagina zelf.
@@ -87,7 +130,9 @@ class Speler {
       if (!stem) {
         stem = this.stemmen[id] = { gain: this.ctx.createGain() };
         stem.gain.gain.value = 0;
-        stem.gain.connect(this.volume);
+        const golving = this.ctx.createGain(); // staat op 1, de levende mix schommelt daaromheen
+        stem.gain.connect(golving).connect(this.volume);
+        stem.deining = this.maakDeining(golving.gain);
       }
       this.naar(stem.gain.gain, v * v * 3, 0.12); // kwadratisch: zo klinkt halverwege ook als half
       clearTimeout(stem.stopklok);
@@ -125,6 +170,7 @@ class Speler {
     clearTimeout(this.pauzeklok);
     this.speelt = true;
     this.bijWijziging();
+    this.gezel.play().catch(() => {}); // het geluid werkt ook zonder
     this.werkBij();
     this.naar(this.volume.gain, this.totaal ** 2, 0.25);
     try { await this.ctx.resume(); } catch { this.speelt = false; }
@@ -134,6 +180,7 @@ class Speler {
   pauzeer() {
     if (!this.speelt) return;
     this.speelt = false;
+    this.gezel.pause();
     this.naar(this.volume.gain, 0, 0.08);
     this.pauzeklok = setTimeout(() => this.ctx.suspend(), 450);
     this.bijWijziging();
